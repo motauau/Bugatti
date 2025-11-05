@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official BUGATTI Website | BUGATTI</title>
+    <link rel="shortcut icon" href="favicon.svg" type="image/x-icon">
+    <style>
+        @font-face {
+            font-family: font1;
+            src: url(BUGATTIMonospace-Regular.ttf);
+        }
+
+        @font-face {
+            font-family: font2;
+            src: url(BUGATTIDisplay-Regular.ttf);
+        }
+
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            z-index: 100;
+            margin-left: 20px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 100%;
+            height: 2px;
+            background-color: white;
+            margin: 2px 0;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 99;
+            padding: 80px 30px 30px;
+            transition: left 0.4s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+        }
+
+        .mobile-menu ul li {
+            margin-bottom: 20px;
+        }
+
+        .mobile-menu ul li a {
+            color: white;
+            text-decoration: none;
+            font-family: "font1";
+            font-size: 18px;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        #page1 {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .p1-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 10;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu {
+            height: 30px;
+            width: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "font1";
+            gap: 8px;
+            margin-left: 55px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+        }
+
+        .menu:hover {
+            background-color: #5d5e5f63;
+            border-radius: 5px;
+        }
+
+        .logo {
+            width: 150px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo svg {
+            width: 125px;
+        }
+
+        @media (max-width: 480px) {
+            .logo svg {
+                width: 100px;
+            }
+        }
+
+        .cart {
+            margin-right: 58px;
+            font-family: "font1";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 30px;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .cart {
+                margin-right: 20px;
+                font-size: 14px;
+                width: 60px;
+            }
+        }
+
+        .cart:hover {
+            background-color: #5d5e5f63;
+            border-radius: 5px;
+        }
+
+        .cart img {
+            width: 20px;
+        }
+
+        .heading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .name-img {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .name-img {
+                width: 80%;
+            }
+        }
+
+        .h3-line {
+            margin-bottom: 30px;
+        }
+
+        .h3-line h2 {
+            color: white;
+            font-family: "font1";
+            font-weight: 100;
+            font-size: 16px;
+            width: 100%;
+            letter-spacing: 1.5px;
+        }
+
+        @media (max-width: 480px) {
+            .h3-line h2 {
+                font-size: 14px;
+            }
+        }
+
+        .program-btn {
+            border: 2px solid white;
+            border-radius: 50px;
+        }
+
+        .program-btn h5 {
+            color: white;
+            font-family: "font1";
+            font-weight: 100;
+            font-size: 13px;
+            z-index: 10;
+            border: 2px solid black;
+            padding: 10px 30px;
+            border-radius: 50px;
+            letter-spacing: 1.5px;
+            transition: 0.4s ease all;
+        }
+
+        .program-btn h5:hover {
+            color: black;
+            background-color: white;
+            transition: 0.4s ease all;
+        }
+
+        #page2 {
+            width: 100%;
+            min-height: 100vh;
+            background-color: black;
+            overflow: hidden;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            #page2 {
+                padding: 20px 15px;
+            }
+        }
+
+        .page2-video {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .p2-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .video-text {
+            display: flex;
+            position: absolute;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 20px;
+            flex-direction: column;
+        }
+
+        @media (min-width: 769px) {
+            .video-text {
+                flex-direction: row;
+            }
+        }
+
+        .v2-heading {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        @media (min-width: 769px) {
+            .v2-heading {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        .v2-heading h1 {
+            color: white;
+            font-family: "font1";
+            font-size: 40px;
+            width: 100%;
+            margin-top: 20%;
+            font-weight: 100;
+            margin-left: 0;
+        }
+
+        @media (min-width: 769px) {
+            .v2-heading h1 {
+                font-size: 60px;
+                width: 55%;
+                margin-top: 23%;
+                margin-left: 3%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .v2-heading h1 {
+                font-size: 24px;
+                margin-top: 30%;
+            }
+        }
+
+        .p2-p1 {
+            width: 100%;
+            color: white;
+            margin-top: 20px;
+            font-family: "font1";
+            margin-left: 0;
+            font-weight: 100;
+            text-align: center;
+        }
+
+        @media (min-width: 769px) {
+            .p2-p1 {
+                width: 25%;
+                margin-top: 19%;
+                margin-left: 10%;
+                text-align: left;
+            }
+        }
+
+        .p2-p2 {
+            width: 100%;
+            color: white;
+            margin-top: 15px;
+            font-family: "font1";
+            font-size: 13px;
+            text-decoration: underline;
+            text-align: center;
+        }
+
+        @media (min-width: 769px) {
+            .p2-p2 {
+                width: 9%;
+                margin-top: 15%;
+                text-align: left;
+            }
+        }
+
+        #page3 {
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            background-color: black;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            #page3 {
+                padding: 20px 15px;
+            }
+        }
+
+        .la {
+            color: white;
+            font-family: "font2";
+            font-size: 40px;
+            font-weight: 100;
+            text-align: center;
+        }
+
+        @media (min-width: 769px) {
+            .la {
+                font-size: 60px;
+                text-align: left;
+            }
+        }
+
+        .image-sec {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3%;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 769px) {
+            .image-sec {
+                flex-direction: row;
+                gap: 0;
+            }
+        }
+
+        .sec1,
+        .sec2,
+        .sec3 {
+            width: 100%;
+            height: auto;
+            overflow: hidden;
+        }
+
+        @media (min-width: 769px) {
+
+            .sec1,
+            .sec2,
+            .sec3 {
+                width: 32%;
+                height: 60vh;
+            }
+        }
+
+        .s1-img,
+        .s2-img,
+        .s3-img {
+            border-radius: 10px;
+            width: 100%;
+            height: 30vh;
+            overflow: hidden;
+        }
+
+        @media (min-width: 769px) {
+
+            .s1-img,
+            .s2-img,
+            .s3-img {
+                height: 37vh;
+            }
+        }
+
+        .s1-img img,
+        .s2-img img,
+        .s3-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: 0.4s ease all;
+        }
+
+        .s1-img img:hover,
+        .s2-img img:hover,
+        .s3-img img:hover {
+            scale: 1.1;
+            transition: 0.4s ease all;
+        }
+
+        .sec-h1 {
+            color: white;
+            font-family: "font2";
+            font-size: 28px;
+            font-weight: 100;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        @media (min-width: 769px) {
+            .sec-h1 {
+                font-size: 37px;
+                text-align: left;
+            }
+        }
+
+        .sec-p {
+            color: white;
+            font-family: "font1";
+            font-size: 13px;
+            text-decoration: underline;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @media (min-width: 769px) {
+            .sec-p {
+                text-align: left;
+            }
+        }
+
+        .if-img {
+            margin-top: 70px;
+            width: 100%;
+            max-width: 600px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #page4 {
+            width: 100%;
+            background-color: black;
+            padding: 30px 20px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            #page4 {
+                padding: 20px 15px;
+            }
+        }
+
+        .our {
+            color: white;
+            font-family: "font1";
+            font-size: 35px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 769px) {
+            .our {
+                font-size: 55px;
+                text-align: left;
+            }
+        }
+
+        .main-box {
+            border: 1px solid grey;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            background-image: linear-gradient(to top, rgba(95, 87, 87, 0.253));
+        }
+
+        @media (min-width: 769px) {
+            .main-box {
+                padding: 50px;
+                justify-content: space-evenly;
+                gap: 0;
+            }
+        }
+
+        .main1,
+        .main2,
+        .main3,
+        .main4,
+        .main5,
+        .main6 {
+            height: 300px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 769px) {
+
+            .main1,
+            .main2,
+            .main3,
+            .main4,
+            .main5,
+            .main6 {
+                width: 45%;
+                height: 40%;
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .main1,
+            .main2,
+            .main3,
+            .main4,
+            .main5,
+            .main6 {
+                height: 250px;
+            }
+        }
+
+        .m1,
+        .m2,
+        .m3,
+        .m4,
+        .m5,
+        .m6 {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .m1 img,
+        .m2 img,
+        .m3 img,
+        .m4 img,
+        .m5 img,
+        .m6 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .m1-v,
+        .m2-v,
+        .m3-v {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .m1-v video,
+        .m2-v video,
+        .m3-v video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .m1:hover .m1-v,
+        .m2:hover .m2-v,
+        .m3:hover .m3-v {
+            opacity: 1;
+        }
+
+        .m1:hover img,
+        .m2:hover img,
+        .m3:hover img {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .mainup,
+        .mainup3,
+        .mainup4 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 769px) {
+
+            .mainup3,
+            .mainup4 {
+                margin-top: 60px;
+            }
+        }
+
+        .main-para p,
+        .main-para3 p,
+        .main-para4 p {
+            color: white;
+            font-family: "font1";
+            font-size: 13px;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        .main-img,
+        .main-img3,
+        .main-img4 {
+            width: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .main-img img,
+        .main-img3 img,
+        .main-img4 img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        #page5 {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #131313;
+            overflow: hidden;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            #page5 {
+                padding: 20px 15px;
+            }
+        }
+
+        .up-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+        }
+
+        @media (min-width: 769px) {
+            .up-footer {
+                flex-direction: row;
+                justify-content: space-around;
+                gap: 0;
+            }
+        }
+
+        .hyper-cars,
+        .marque,
+        .lifestyle,
+        .customer-service {
+            color: white;
+            font-family: "font2";
+            font-weight: normal;
+        }
+
+        .hyper-cars h3,
+        .marque h3,
+        .lifestyle h3,
+        .customer-service h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .p5-p {
+            padding-bottom: 10px;
+            font-size: 12px;
+            font-weight: 100;
+        }
+
+        .down-footer {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 769px) {
+            .down-footer {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 0;
+            }
+        }
+
+        .down-footer h3 {
+            color: white;
+            font-family: "font2";
+            padding-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .down-footer .part1 {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 30px;
+            row-gap: 10px;
+            color: white;
+            font-family: "font2";
+            font-size: 13px;
+        }
+
+        .right {
+            width: 100%;
+            color: white;
+            font-family: "font2";
+            margin-top: 20px;
+        }
+
+        @media (min-width: 769px) {
+            .right {
+                width: 30%;
+                margin-top: 0;
+            }
+        }
+
+        .lang {
+            font-size: 13px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="page1">
+        <video class="p1-video" autoplay muted loop
+            src="250807-solitaire-brouillard-video-trailer-landscape.mp4"></video>
+
+        <div class="mobile-menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="mobile-menu">
+            <div class="close-menu">×</div>
+            <ul>
+                <li><a href="#">Hyper sports cars</a></li>
+                <li><a href="#">La Marque</a></li>
+                <li><a href="#">Lifestyle</a></li>
+                <li><a href="#">Customer Service</a></li>
+                <li><a href="#">Store</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="navbar">
+            <div class="menu">
+                <img src="hamburder.svg" alt="">
+                MENU
+            </div>
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2468.89 566.93" fill="White"
+                    class="hidden w-32 md:inline">
+                    <filter id="noiseFilter">
+                        <feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="4" result="turbulence">
+                        </feTurbulence>
+                        <feComposite in="SourceGraphic" in2="turbulence" operator="in"></feComposite>
+                    </filter>
+                    <path
+                        d="M272.56 273.34c28.81-26.48 45.95-63.86 45.95-107.47 0-89.56-65.41-154.97-155.75-154.97H0v545.13h174.44c92.67 0 160.42-66.97 160.42-159.64 0-52.18-23.36-95.79-62.3-123.04ZM87.22 95.01h72.42c42.83 0 71.65 28.81 71.65 70.87s-28.81 70.87-71.65 70.87H87.22V95.01Zm84.1 376.91h-84.1V320.84h84.1c45.17 0 76.32 30.37 76.32 75.54s-31.15 75.54-76.32 75.54ZM648.69 406.51c0 44.39-31.93 76.32-76.32 76.32s-76.32-31.93-76.32-76.32V10.9h-87.22v389.38c0 96.56 68.53 166.65 163.54 166.65s163.54-70.09 163.54-166.65V10.9h-87.22v395.61ZM993.03 0c-95.01 0-163.54 70.09-163.54 166.65v233.62c0 96.56 68.53 166.65 163.54 166.65s163.54-70.09 163.54-166.65V241.41H993.03v84.11h76.32v80.99c0 44.39-31.93 76.32-76.32 76.32s-76.32-31.93-76.32-76.32V160.42c0-44.39 31.93-76.32 76.32-76.32s76.32 31.93 76.32 76.32v14.02h87.22v-7.79C1156.57 70.09 1088.04 0 993.03 0ZM1344.1 10.9l-125.38 545.12h86.44L1330.08 447h147.96l24.92 109.02h86.44L1464.03 10.9H1344.1Zm5.45 351.99 54.51-239.08 54.51 239.08h-109.02ZM1604.2 95.01h119.93l.78 461.02h85.66l.78-461.02h119.92V10.9H1604.2v84.11zM1976.59 95.01h119.93l.78 461.02h85.66l.78-461.02h119.92V10.9h-327.07v84.11zM2381.67 10.9h87.22v545.12h-87.22z"
+                        filter="false"></path>
+                </svg>
+            </div>
+            <div class="cart">
+                STORE
+                <img src="cart-icon.png" alt="">
+            </div>
+        </div>
+        <div class="heading">
+            <div class="name-img">
+                <img src="car-name.svg" alt="">
+            </div>
+            <div class="h3-line">
+                <h2>ROOTED IN TRADITION. BUILT TO LEAVE A LEGACY.</h2>
+            </div>
+            <div class="program-btn">
+                <h5>DISCOVER THE PROGRAMME SOLITAIRE</h5>
+            </div>
+        </div>
+    </div>
+    <div id="page2">
+        <div class="page2-video">
+            <video class="p2-video" autoplay muted loop src="page2-video.mp4"></video>
+            <div class="video-text">
+                <div class="v2-heading">
+                    <h1>A RECORD-BREAKING FORCE OF NATURE</h1>
+                    <p class="p2-p1">Setting a new benchmark at 453.91 km/h. A triumph of passion, precision, and
+                        performance.</p>
+                    <p class="p2-p2">WATCH THE RECORD</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="page3">
+        <h1 class="la">LA MANSION BUGATTI</h1>
+        <div class="image-sec">
+            <div class="sec1">
+                <div class="s1-img">
+                    <img src="img-sec1.avif" alt="">
+                </div>
+                <h2 class="sec-h1">DISCOVER BUGATTI</h2>
+                <p class="sec-p">LEARN MORE</p>
+            </div>
+            <div class="sec2">
+                <div class="s2-img">
+                    <img src="img-sec2.avif" alt="">
+                </div>
+                <h2 class="sec-h1">OUR HISTORY</h2>
+                <p class="sec-p">LEARN MORE</p>
+            </div>
+            <div class="sec3">
+                <div class="s3-img">
+                    <img src="img-sec3.avif" alt="">
+                </div>
+                <h2 class="sec-h1">CAREERS AT BUGATTI</h2>
+                <p class="sec-p">LEARN MORE</p>
+            </div>
+        </div>
+        <img class="if-img" src="If comparable it is no longer Bugatti-1.svg" alt="">
+    </div>
+    <div id="page4">
+        <h1 class="our">OUR HYPER SPORTS CARS</h1>
+        <div class="main-box">
+            <div class="main1">
+                <div class="m1">
+                    <img src="main1.avif" alt="">
+                    <div class="m1-v">
+                        <video autoplay muted loop src="2025-model-teaser-videos-tourbillon_720.mp4"></video>
+                    </div>
+                </div>
+                <div class="mainup">
+                    <div class="main-para">
+                        <p>TIMELESS ELEGANCE AND SPEED</p>
+                    </div>
+                    <div class="main-img">
+                        <img src="tourbillon.svg" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="main2">
+                <div class="m2">
+                    <img src="main2.avif" alt="">
+                    <div class="m2-v">
+                        <video autoplay muted loop src="2025-model-teaser-videos-w16mistral_720.mp4"></video>
+                    </div>
+                </div>
+                <div class="mainup">
+                    <div class="main-para">
+                        <p>INSPIRED BY A LEGENDARY WIND</p>
+                    </div>
+                    <div class="main-img">
+                        <img src="mistral.svg" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="main3">
+                <div class="m3">
+                    <img src="main3.avif" alt="">
+                    <div class="m3-v">
+                        <video autoplay muted loop src="2025-model-teaser-videos-bolide_720.mp4"></video>
+                    </div>
+                </div>
+                <div class="mainup3">
+                    <div class="main-para3">
+                        <p>LA PUR SANG DES AUTOMOBILES</p>
+                    </div>
+                    <div class="main-img3">
+                        <img src="bolide.svg" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="main4">
+                <div class="m4">
+                    <img src="main4.avif" alt="">
+                </div>
+                <div class="mainup4">
+                    <div class="main-para4">
+                        <p>FACETS OF PERFORMANCE</p>
+                    </div>
+                    <div class="main-img4">
+                        <img src="chiron_1.svg" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="main5">
+                <div class="m5">
+                    <img src="main5.avif" alt="">
+                </div>
+                <div class="mainup">
+                    <div class="main-para">
+                        <p>MODREN COACHBUILDING AT ITS BEST</p>
+                    </div>
+                    <div class="main-img">
+                        <img src="divo_1.svg" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="main6">
+                <div class="m6">
+                    <img src="main6.avif" alt="">
+                </div>
+                <div class="mainup">
+                    <div class="main-para">
+                        <p>REMINISCENCE OF AN ICON</p>
+                    </div>
+                    <div class="main-img">
+                        <img src="centodieci.svg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="page5">
+        <div class="up-footer">
+            <div class="hyper-cars">
+                <h3>Hyper sports cars</h3>
+                <p class="p5-p">TOURBILLON</p>
+                <p class="p5-p">W16 MISTRAL</p>
+                <p class="p5-p">BOLIDE</p>
+                <p class="p5-p">CHIRON</p>
+                <p class="p5-p">LA VOITURE NOIRE</p>
+                <p class="p5-p">DIVO</p>
+                <p class="p5-p">centodieci</p>
+            </div>
+            <div class="marque">
+                <h3>LA MARQUE</h3>
+                <p class="p5-p">Discover BUGATTI</p>
+                <p class="p5-p">Careers</p>
+                <p class="p5-p">Newsroom</p>
+                <p class="p5-p">Classic Icons</p>
+                <p class="p5-p">Historic Models</p>
+                <p class="p5-p">Racing Legends</p>
+                <p class="p5-p">Les Patrons</p>
+                <p class="p5-p">La Mansion Pur Sang</p>
+                <p class="p5-p">Sur Mesure</p>
+                <p class="p5-p">Dealer Finder</p>
+                <p class="p5-p">Contact</p>
+            </div>
+            <div class="lifestyle">
+                <h3>LIFESTYLE</h3>
+                <p class="p5-p">Art of Living</p>
+                <p class="p5-p">Apparel & Jewellery</p>
+                <p class="p5-p">Collectibles & Model Cars</p>
+                <p class="p5-p">Store</p>
+            </div>
+            <div class="customer-service">
+                <h3>CUSTOMER SERVICE</h3>
+                <p class="p5-p">Individual Service and Contact</p>
+                <p class="p5-p">Maintenance</p>
+                <p class="p5-p">Service Partner Network</p>
+                <p class="p5-p">Passeport Tranquillité</p>
+                <p class="p5-p">Warranty</p>
+                <p class="p5-p">Roadside Assistance</p>
+                <p class="p5-p">Genuine Parts</p>
+                <p class="p5-p">BUGATTI Access</p>
+            </div>
+        </div>
+        <div class="down-footer">
+            <div class="left">
+                <h3>© 2025 BUGATTI Automobiles S.A.S.</h3>
+                <div class="part1">
+                    <p>Legal Notice</p>
+                    <p>Privacy Policy</p>
+                    <p>Cookie Policy</p>
+                    <p>Privacy Settings</p>
+                    <p>Compliance & Whistleblower</p>
+                    <p>Fuel Consumption</p>
+                    <p>Modren Slavery Statement</p>
+                    <p>Gender Equality Index</p>
+                </div>
+            </div>
+            <div class="right">
+                <h3>LANGUAGE</h3>
+                <div class="lang">
+                    <p>English</p>
+                    <p>Français</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const menuToggle = document.querySelector('.mobile-menu-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeMenu = document.querySelector('.close-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('active') &&
+                !mobileMenu.contains(e.target) &&
+                !menuToggle.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+
+</html>
